@@ -1,93 +1,96 @@
 import type { Metadata } from 'next'
+import { resume } from '@/content/resume'
 
 export const metadata: Metadata = {
   title: 'Resume',
-  description: 'HTML résumé for Amiya Ranjan Maharana, software developer.',
+  description:
+    'Software Development Engineer with 10 years of experience building distributed systems, cloud services, and enterprise data workflows.',
   alternates: { canonical: '/resume/' },
 }
 
 export default function ResumePage() {
   return (
-    <article className="container max-w-4xl py-16 md:py-24">
-      <p className="eyebrow">Résumé</p>
-      <h1 className="serif mt-4 text-5xl sm:text-6xl">Amiya Ranjan Maharana</h1>
-      <p className="mt-4 text-xl text-[var(--muted)]">Software developer</p>
-      <div className="section-rule mt-12 grid gap-4 py-8 sm:grid-cols-[180px_1fr]">
-        <h2 className="eyebrow">Profile</h2>
-        <p className="max-w-2xl leading-7">
-          Software developer with 10 years of experience, including 6–7 years
-          working with Oracle EBS. Interested in applying broad
-          software-development experience to thoughtful, reliable products and
-          modern engineering workflows.
+    <article className="container max-w-5xl py-16 md:py-24">
+      <header className="max-w-3xl">
+        <p className="eyebrow">Résumé</p>
+        <h1 className="serif mt-4 text-5xl sm:text-6xl">
+          Amiya Ranjan Maharana
+        </h1>
+        <p className="mt-4 text-xl text-[var(--muted)]">
+          Software Development Engineer
         </p>
-      </div>
-      <div className="section-rule grid gap-4 py-8 sm:grid-cols-[180px_1fr]">
+        <p className="mt-2 text-sm text-[var(--muted)]">Hyderabad, India</p>
+      </header>
+
+      <section className="section-rule mt-10 grid gap-4 py-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8">
+        <h2 className="eyebrow">Profile</h2>
+        <p className="max-w-3xl text-lg leading-8">{resume.profile}</p>
+      </section>
+
+      <section className="section-rule grid gap-4 py-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8">
         <h2 className="eyebrow">Experience</h2>
-        <div className="space-y-8">
-          <section>
-            <h3 className="text-lg font-semibold">
-              Software Development Engineer II · Amazon
-            </h3>
-            <p className="mt-1 text-sm text-[var(--muted)]">Started Apr 2022</p>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-[var(--muted)]">
-              <li>
-                Built event-driven processing with SNS, SQS, and Lambda, using
-                DynamoDB for idempotency.
-              </li>
-              <li>Built Oracle EBS financial data ETL into an S3 data lake.</li>
-              <li>Used CDK with canary deployments and automated rollback.</li>
-            </ul>
-          </section>
-          <section>
-            <h3 className="text-lg font-semibold">
-              Application Development Engineer I · Amazon
-            </h3>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              May 2020 – Mar 2022
-            </p>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-[var(--muted)]">
-              <li>
-                Worked on high-throughput accounts-receivable invoice ingestion
-                and CSV invoice tooling.
-              </li>
-              <li>Tuned PL/SQL and automated period-close tasks.</li>
-            </ul>
-          </section>
-          <section>
-            <h3 className="text-lg font-semibold">Consultant · Deloitte USI</h3>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Sep 2019 – Apr 2020
-            </p>
-            <p className="mt-3 leading-7 text-[var(--muted)]">
-              Worked on an ORMB migration and data validation, and an internal
-              MERN digital asset portal.
-            </p>
-          </section>
-          <section>
-            <h3 className="text-lg font-semibold">
-              Business Technology Analyst · Deloitte USI
-            </h3>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Nov 2016 – Aug 2019
-            </p>
-            <p className="mt-3 leading-7 text-[var(--muted)]">
-              Worked on ERP migration and reporting, along with Selenium and
-              Jenkins automation.
-            </p>
-          </section>
+        <div className="space-y-10">
+          {resume.roles.map((role) => (
+            <article
+              key={`${role.company}-${role.title}`}
+              className="border-l border-[var(--line)] pl-5 sm:pl-7"
+            >
+              <header>
+                <h3 className="text-lg font-semibold">
+                  {role.title} · {role.company}
+                </h3>
+                <p className="mt-1 text-sm text-[var(--muted)]">{role.dates}</p>
+              </header>
+              <div className="mt-5 space-y-6">
+                {role.groups.map((group) => (
+                  <section key={group.title}>
+                    <h4 className="font-semibold">{group.title}</h4>
+                    <ul className="mt-2 list-disc space-y-2 pl-5 leading-7 text-[var(--muted)]">
+                      {group.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+              <p className="mt-5 text-sm leading-6 text-[var(--muted)]">
+                <span className="font-semibold text-[var(--ink)]">
+                  Technologies
+                </span>{' '}
+                {role.stack}
+              </p>
+            </article>
+          ))}
         </div>
-      </div>
-      <div className="section-rule grid gap-4 py-8 sm:grid-cols-[180px_1fr]">
+      </section>
+
+      <section className="section-rule grid gap-4 py-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8">
+        <h2 className="eyebrow">Skills</h2>
+        <dl className="grid gap-5 sm:grid-cols-2">
+          {resume.skills.map((skill) => (
+            <div key={skill.title}>
+              <dt className="font-semibold">{skill.title}</dt>
+              <dd className="mt-1 leading-7 text-[var(--muted)]">
+                {skill.items}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section-rule grid gap-4 py-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8">
         <h2 className="eyebrow">Education</h2>
-        <div>
-          <h3 className="text-lg font-semibold">
-            B.Tech, Electronics & Telecommunication Engineering
-          </h3>
-          <p className="mt-1 leading-7 text-[var(--muted)]">
-            Veer Surendra Sai University of Technology · 2012–2016
-          </p>
+        <div className="space-y-6">
+          {resume.education.map((item) => (
+            <article key={`${item.institution}-${item.qualification}`}>
+              <h3 className="font-semibold">{item.qualification}</h3>
+              <p className="mt-1 leading-7 text-[var(--muted)]">
+                {item.institution} · {item.dates} · {item.result}
+              </p>
+            </article>
+          ))}
         </div>
-      </div>
+      </section>
     </article>
   )
 }

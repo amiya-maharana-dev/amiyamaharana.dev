@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Amiya Maharana',
   },
   description:
-    'Software developer with 10 years of experience, including 6–7 years working with Oracle EBS. Exploring thoughtful, practical software engineering.',
+    'Software developer with 10 years of experience building backend services, distributed systems, and enterprise data workflows.',
 }
 
 export default function RootLayout({

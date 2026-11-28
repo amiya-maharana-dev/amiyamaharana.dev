@@ -23,9 +23,9 @@ export default function HomePage() {
             Amiya Ranjan Maharana
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-[var(--muted)]">
-            I build backend services and enterprise data workflows. I have 10
-            years of software development experience, including 6–7 years
-            working with Oracle EBS.
+            I build backend services and enterprise data workflows, with 10
+            years of experience across software development, distributed systems,
+            and enterprise data platforms.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
