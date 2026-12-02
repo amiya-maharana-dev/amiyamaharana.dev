@@ -34,9 +34,9 @@ export default function AgenticEngineeringPage() {
         Useful agents need clear boundaries and accountable review.
       </h1>
       <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-        This page describes the engineering principles I use to assess agentic
-        workflows. It is a working perspective, not a claim that I have deployed
-        an agent system in production.
+        At Demandbase, I built a sales research agent and used offline
+        evaluations to refine its tool selection and system prompts. I use the
+        principles below to assess agentic workflows.
       </p>
       <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
         {principles.map(([title, body], index) => (

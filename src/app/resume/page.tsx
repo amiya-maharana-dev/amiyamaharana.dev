@@ -4,7 +4,7 @@ import { resume } from '@/content/resume'
 export const metadata: Metadata = {
   title: 'Resume',
   description:
-    'Software Development Engineer with 10 years of experience building distributed systems, cloud services, and enterprise data workflows.',
+    'Résumé of Amiya Ranjan Maharana, Senior Software Engineer at Demandbase, with 10 years of experience spanning distributed systems, data engineering, and AI agents.',
   alternates: { canonical: '/resume/' },
 }
 
@@ -20,6 +20,12 @@ export default function ResumePage() {
           Software Development Engineer
         </p>
         <p className="mt-2 text-sm text-[var(--muted)]">Hyderabad, India</p>
+        <a
+          className="mt-2 inline-block text-sm text-[var(--green)] underline underline-offset-4"
+          href={resume.linkedin}
+        >
+          LinkedIn
+        </a>
       </header>
 
       <section className="section-rule mt-10 grid gap-4 py-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-8">

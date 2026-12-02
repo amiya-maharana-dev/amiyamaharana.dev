@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    title: 'Amiya Ranjan Maharana — Software Developer',
+    title: 'Amiya Ranjan Maharana — Software Development Engineer',
     description:
-      'Backend development, event-driven systems, and Oracle EBS modernization.',
+      'AI agents, distributed systems, and data engineering.',
   },
 }
 
@@ -18,14 +18,15 @@ export default function HomePage() {
     <>
       <section className="container grid gap-12 pb-24 pt-20 md:grid-cols-[1.25fr_.75fr] md:items-end md:pb-32 md:pt-28">
         <div>
-          <p className="eyebrow mb-6">Software developer · India</p>
+          <p className="eyebrow mb-6">Software Development Engineer · Hyderabad, India</p>
           <h1 className="serif max-w-3xl text-5xl leading-[1.04] sm:text-6xl md:text-7xl">
             Amiya Ranjan Maharana
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-[var(--muted)]">
-            I build backend services and enterprise data workflows, with 10
-            years of experience across software development, distributed systems,
-            and enterprise data platforms.
+            I’m a Senior Software Engineer at Demandbase, where I build AI
+            agents for sales and data pipelines for analytics. I have 10 years
+            of experience building distributed systems, cloud-native services,
+            and enterprise data workflows.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
@@ -48,7 +49,7 @@ export default function HomePage() {
         >
           <p className="eyebrow">Current focus</p>
           <p className="serif mt-5 text-3xl leading-tight">
-            Backend systems, event-driven processing, Oracle EBS modernization.
+            Sales AI agents, LLM evaluation, and retrieval for analytics.
           </p>
         </aside>
       </section>

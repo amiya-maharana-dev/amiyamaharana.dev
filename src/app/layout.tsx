@@ -8,11 +8,11 @@ const siteUrl = 'https://amiyamaharana.dev'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Amiya Ranjan Maharana — Software Developer',
+    default: 'Amiya Ranjan Maharana — Software Development Engineer',
     template: '%s | Amiya Maharana',
   },
   description:
-    'Software developer with 10 years of experience building backend services, distributed systems, and enterprise data workflows.',
+    'Software Development Engineer with 10 years of experience building distributed systems, cloud-native services, and data pipelines, now building AI agents and analytics workflows at Demandbase.',
 }
 
 export default function RootLayout({
